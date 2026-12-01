@@ -22,7 +22,7 @@ report.html
 
 [tox]
 use_mxdev = true
-test_matrix = {"6.2" = ["*"]}
+test_matrix = {"6.2" = ["3.14", "3.13", "3.12", "3.11"]}
 test_environment_variables = """
     zope_i18n_compile_mo_files=true
     ROBOT_BROWSER=headlessfirefox
