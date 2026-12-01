@@ -140,6 +140,8 @@ Replace the selection of the multiple selection widget
     ${count} =  Get element count  css=#form-widgets-${field_name}-to option
     Run keyword if  ${count}  Select all from list  css=#form-widgets-${field_name}-to
     Run keyword if  ${count}  Click button  css=#formfield-form-widgets-${field_name} button[name="to2fromButton"]
+    # the items moved back stay selected in the from list
+    Unselect all from list  css=#form-widgets-${field_name}-from
     Select from list by label  css=#form-widgets-${field_name}-from  ${label}
     Click button  css=#formfield-form-widgets-${field_name} button[name="from2toButton"]
 

@@ -37,9 +37,8 @@ Reply to an incoming mail
     The field links to  reply_to  ${MAILS_URL}/invoice  test-in/10 - Invoice
 
 The reply form is prefilled with the treating groups of the incoming mail
-    [Documentation]  Plone 4 bug: ReplyForm.updateWidgets sets the widget value after the update of the
-    ...              ordered selection widget, which computed its selected items: no treating group shown nor saved
-    [Tags]  plone4-bug
+    [Documentation]  Plone 4 bug (z3c.form < 6.2): ReplyForm.updateWidgets sets the widget value after the update of
+    ...              the ordered selection widget, which computed its selected items: no treating group shown nor saved
     Reply to the invoice
     The multiple selection widget contains  treating_groups  Reviewers
     Save the form
