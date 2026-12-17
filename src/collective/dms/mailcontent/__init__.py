@@ -6,10 +6,6 @@ from zope.i18nmessageid import MessageFactory
 _ = MessageFactory("collective.dms.mailcontent")
 
 
-def initialize(context):
-    """Initializer called when used as a Zope 2 product."""
-
-
 def _tr(msgid, domain="collective.dms.mailcontent", mapping=None):
     translation_domain = getUtility(ITranslationDomain, domain)
     return translation_domain.translate(
