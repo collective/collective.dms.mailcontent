@@ -631,6 +631,11 @@ class TestDmsIncomingMail(TestContentTypes):
         imail1.title = "R\xe9ponse"
         imail1.internal_reference_no = "in/\xe9"
         self.assertEqual(imail1.Title(), "in/\xe9 - R\xe9ponse")
+        # a text when the title is None, as the Plone 6.2 Title()
+        imail1.title = None
+        self.assertEqual(imail1.Title(), "in/\xe9 - ")
+        imail1.internal_reference_no = None
+        self.assertEqual(imail1.Title(), "")
 
 
 class TestDmsOutgoingMail(TestContentTypes):
@@ -644,6 +649,11 @@ class TestDmsOutgoingMail(TestContentTypes):
         # Plone 6: a text (Plone 4: utf8 encoded)
         omail.title = "R\xe9ponse"
         self.assertEqual(omail.Title(), "R\xe9ponse")
+        # a text when the title is None, as the Plone 6.2 Title()
+        omail.title = None
+        self.assertEqual(omail.Title(), "")
+        omail.internal_reference_no = "O1"
+        self.assertEqual(omail.Title(), "O1 - ")
 
     def test_get_replied(self):
         imail1 = createContentInContainer(

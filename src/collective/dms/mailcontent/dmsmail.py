@@ -242,9 +242,10 @@ class DmsIncomingMail(DmsDocument):
     __ac_local_roles_block__ = False
 
     def Title(self):
+        title = super().Title()
         if self.internal_reference_no is None:
-            return self.title
-        return f"{self.internal_reference_no} - {self.title}"
+            return title
+        return f"{self.internal_reference_no} - {title}"
 
 
 def incrementIncomingMailNumber(incomingmail, event):
@@ -409,9 +410,10 @@ class DmsOutgoingMail(DmsDocument):
     """ """
 
     def Title(self):
+        title = super().Title()
         if self.internal_reference_no is None:
-            return self.title
-        return f"{self.internal_reference_no} - {self.title}"
+            return title
+        return f"{self.internal_reference_no} - {title}"
 
     def get_replied(self, first=True, intf=IDmsIncomingMail):
         normals = [

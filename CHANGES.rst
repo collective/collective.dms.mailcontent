@@ -14,6 +14,8 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Rebased the `Title` overrides of the mail types on the Plone 6.2 original: a text, also when the title is None.
+  [chris-adam]
 
 1.17.1 (2026-03-26)
 -------------------
