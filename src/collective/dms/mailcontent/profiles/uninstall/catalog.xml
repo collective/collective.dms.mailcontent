@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object name="portal_catalog">
+  <index name="internal_reference_number"
+         remove="True"
+  />
+  <column remove="True"
+          value="internal_reference_number"
+  />
+  <index name="external_reference_number"
+         remove="True"
+  />
+  <index name="sender_index"
+         remove="True"
+  />
+  <column remove="True"
+          value="sender_index"
+  />
+  <index name="recipients_index"
+         remove="True"
+  />
+  <column remove="True"
+          value="recipients_index"
+  />
+</object>

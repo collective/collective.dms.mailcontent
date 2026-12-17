@@ -1,3 +1,4 @@
+from collective.dms.mailcontent.setuphandlers import HiddenProfiles
 from collective.dms.mailcontent.setuphandlers import isNotGoodProfile
 from collective.dms.mailcontent.setuphandlers import postInstall
 from collective.dms.mailcontent.testing import INTEGRATION
@@ -6,6 +7,8 @@ from collective.dms.mailcontent.tests.base import IM_NUMBER
 from collective.dms.mailcontent.tests.base import OM_EXPRESSION
 from collective.dms.mailcontent.tests.base import OM_NUMBER
 from plone import api
+from plone.base.interfaces import INonInstallable
+from zope.component import getUtility
 
 import unittest
 
@@ -66,4 +69,19 @@ class TestSetuphandlers(unittest.TestCase):
         )
         self.assertEqual(
             self.records(), [1, "python:'in/'+number", 1, "python:'out/'+number"]
+        )
+
+
+class TestHiddenProfiles(unittest.TestCase):
+
+    layer = INTEGRATION
+
+    def test_getNonInstallableProfiles(self):
+        utility = getUtility(
+            INonInstallable, name="collective.dms.mailcontent-hiddenprofiles"
+        )
+        self.assertIsInstance(utility, HiddenProfiles)
+        self.assertEqual(
+            utility.getNonInstallableProfiles(),
+            ["collective.dms.mailcontent:uninstall"],
         )

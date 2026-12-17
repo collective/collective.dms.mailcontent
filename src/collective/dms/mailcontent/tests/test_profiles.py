@@ -1,7 +1,8 @@
-"""Results of the default profile (profiles/default) and of permissions.zcml."""
+"""Results of the default and uninstall profiles (profiles/default, profiles/uninstall) and of permissions.zcml."""
 
 from collective.dms.mailcontent.dmsmail import DmsIncomingMail
 from collective.dms.mailcontent.dmsmail import DmsOutgoingMail
+from collective.dms.mailcontent.testing import FUNCTIONAL
 from collective.dms.mailcontent.testing import INTEGRATION
 from collective.dms.mailcontent.tests.base import IM_EXPRESSION
 from collective.dms.mailcontent.tests.base import IM_NUMBER
@@ -13,6 +14,7 @@ from collective.dms.mailcontent.tests.base import OM_TODAY
 from plone import api
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
+from plone.base.utils import get_installer
 from zope.component import getUtility
 from zope.security.interfaces import IPermission
 
@@ -251,3 +253,59 @@ class TestDefaultProfile(unittest.TestCase):
         for permission_id, permission in PERMISSIONS:
             self.assertTrue(api.user.has_permission(permission, obj=folder2))
             self.assertFalse(api.user.has_permission(permission, obj=self.folder))
+
+
+class TestUninstallProfile(unittest.TestCase):
+
+    layer = FUNCTIONAL
+
+    def setUp(self):
+        self.portal = self.layer["portal"]
+        setRoles(self.portal, TEST_USER_ID, ["Manager"])
+        self.installer = get_installer(self.portal, self.layer["request"])
+
+    def test_uninstall(self):
+        self.assertTrue(self.installer.uninstall_product("collective.dms.mailcontent"))
+        self.assertFalse(
+            self.installer.is_product_installed("collective.dms.mailcontent")
+        )
+        # registry.xml (and the values of the post install step)
+        records = self.portal.portal_registry.records
+        for name in (
+            IM_NUMBER,
+            IM_EXPRESSION,
+            OM_NUMBER,
+            OM_EXPRESSION,
+            OM_EDIT_IRN,
+            OM_INCREMENT,
+            OM_TODAY,
+            "plone.icon.contenttype/dmsincomingmail",
+            "plone.icon.contenttype/dmsoutgoingmail",
+        ):
+            self.assertNotIn(name, records)
+        # controlpanel.xml
+        self.assertNotIn(
+            "dmsmailcontent.settings",
+            [a.id for a in self.portal.portal_controlpanel.listActions()],
+        )
+        # catalog.xml
+        catalog = self.portal.portal_catalog
+        for name in (
+            "internal_reference_number",
+            "external_reference_number",
+            "sender_index",
+            "recipients_index",
+        ):
+            self.assertNotIn(name, catalog.indexes())
+            self.assertNotIn(name, catalog.schema())
+        # kept: the types and their add permission roles, as their content
+        for name in ("dmsincomingmail", "dmsoutgoingmail"):
+            self.assertIn(name, self.portal.portal_types)
+        self.assertIn(
+            "Contributor",
+            [
+                r["name"]
+                for r in self.portal.rolesOfPermission(PERMISSIONS[0][1])
+                if r["selected"]
+            ],
+        )

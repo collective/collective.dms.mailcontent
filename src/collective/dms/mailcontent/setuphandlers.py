@@ -4,8 +4,10 @@
 # GNU General Public License (GPL)
 #
 
+from plone.base.interfaces import INonInstallable
 from plone.registry.interfaces import IRegistry
 from zope.component import getUtility
+from zope.interface import implementer
 
 import logging
 
@@ -47,3 +49,9 @@ def postInstall(context):
         registry[
             "collective.dms.mailcontent.browser.settings.IDmsMailConfig.outgoingmail_talexpression"
         ] = "python:'out/'+number"
+
+
+@implementer(INonInstallable)
+class HiddenProfiles:
+    def getNonInstallableProfiles(self):
+        return ["collective.dms.mailcontent:uninstall"]

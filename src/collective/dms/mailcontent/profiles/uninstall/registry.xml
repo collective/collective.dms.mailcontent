@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<registry>
+  <records interface="collective.dms.mailcontent.browser.settings.IDmsMailConfig"
+           remove="True"
+  />
+  <record name="plone.icon.contenttype/dmsincomingmail"
+          remove="True"
+  />
+  <record name="plone.icon.contenttype/dmsoutgoingmail"
+          remove="True"
+  />
+</registry>

@@ -38,6 +38,20 @@
       directory="profiles/default"
       />
 
+  <!-- the content types stay, with their add permission roles, as their content -->
+  <genericsetup:registerProfile
+      name="uninstall"
+      title="collective.dms.mailcontent (uninstall)"
+      description="Uninstalls the collective.dms.mailcontent package"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/uninstall"
+      />
+
+  <utility
+      factory=".setuphandlers.HiddenProfiles"
+      name="collective.dms.mailcontent-hiddenprofiles"
+      />
+
   <utility
       factory=".dmsmail.DmsIncomingMailSchemaPolicy"
       name="schema_policy_dmsincomingmail"

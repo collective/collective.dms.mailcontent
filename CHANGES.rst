@@ -18,6 +18,8 @@ Changelog
   [chris-adam]
 - Replaced the content type icon names with `plone.icon.contenttype/<type>` records (@@iconresolver).
   [chris-adam]
+- Added an uninstall profile: settings and content type icon records, configlet, catalog indexes and columns.
+  [chris-adam]
 
 1.17.1 (2026-03-26)
 -------------------
