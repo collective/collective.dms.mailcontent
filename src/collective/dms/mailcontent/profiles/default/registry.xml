@@ -4,4 +4,17 @@
   <records interface="collective.dms.mailcontent.browser.settings.IDmsMailConfig">
     </records>
 
+  <record name="plone.icon.contenttype/dmsincomingmail">
+    <field type="plone.registry.field.TextLine">
+      <title>Incoming mail</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/box-arrow-in-down.svg</value>
+  </record>
+  <record name="plone.icon.contenttype/dmsoutgoingmail">
+    <field type="plone.registry.field.TextLine">
+      <title>Outgoing mail</title>
+    </field>
+    <value key="resource">++plone++bootstrap-icons/box-arrow-up.svg</value>
+  </record>
+
 </registry>

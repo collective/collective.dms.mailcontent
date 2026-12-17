@@ -16,6 +16,8 @@ Changelog
   [chris-adam]
 - Rebased the `Title` overrides of the mail types on the Plone 6.2 original: a text, also when the title is None.
   [chris-adam]
+- Replaced the content type icon names with `plone.icon.contenttype/<type>` records (@@iconresolver).
+  [chris-adam]
 
 1.17.1 (2026-03-26)
 -------------------

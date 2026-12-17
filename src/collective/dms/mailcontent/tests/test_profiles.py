@@ -28,8 +28,11 @@ BEHAVIORS = (
     "plone.app.content.interfaces.INameFromTitle",
     "plone.app.dexterity.behaviors.metadata.IDublinCore",
 )
-# Plone 6: icon names of plone.staticresources (Plone 4: png resources of the package)
-ICONS = {"dmsincomingmail": "box-arrow-in-down", "dmsoutgoingmail": "box-arrow-up"}
+# Plone 6: plone.icon.contenttype/<type> records, Bootstrap icons (Plone 4: png resources of the package)
+ICONS = {
+    "dmsincomingmail": "++plone++bootstrap-icons/box-arrow-in-down.svg",
+    "dmsoutgoingmail": "++plone++bootstrap-icons/box-arrow-up.svg",
+}
 PERMISSIONS = (
     (
         "collective.dms.mailcontent.dmsincomingmail.add",
@@ -59,8 +62,11 @@ class TestDefaultProfile(unittest.TestCase):
         self.assertEqual(fti.meta_type, "Dexterity FTI")
         self.assertEqual(fti.factory, name)
         self.assertEqual(fti.add_view_expr, "string:${folder_url}/++add++%s" % name)
-        self.assertEqual(fti.icon_expr, "string:%s" % ICONS[name])
-        self.assertTrue(api.portal.get_registry_record("plone.icon.%s" % ICONS[name]))
+        self.assertEqual(fti.icon_expr, "string:contenttype/%s" % name)
+        self.assertEqual(
+            api.portal.get_registry_record("plone.icon.contenttype/%s" % name),
+            ICONS[name],
+        )
         self.assertEqual(fti.schema_policy, "schema_policy_%s" % name)
         self.assertEqual(fti.schema, "")
         self.assertEqual(fti.immediate_view, "view")

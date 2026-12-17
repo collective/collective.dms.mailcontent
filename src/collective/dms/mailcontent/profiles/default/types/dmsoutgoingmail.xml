@@ -10,7 +10,7 @@
   <property name="description"
             i18n:translate=""
   >Outgoing dms mail document</property>
-  <property name="icon_expr">string:box-arrow-up</property>
+  <property name="icon_expr">string:contenttype/dmsoutgoingmail</property>
   <property name="factory">dmsoutgoingmail</property>
   <property name="add_view_expr">string:${folder_url}/++add++dmsoutgoingmail</property>
   <property name="link_target" />
