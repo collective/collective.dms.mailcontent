@@ -191,7 +191,7 @@ class TestDefaultProfile(unittest.TestCase):
         setup_tool = self.portal.portal_setup
         self.assertEqual(
             setup_tool.getLastVersionForProfile("collective.dms.mailcontent:default"),
-            ("11",),
+            ("1000",),
         )
         # Plone 6: no plone.formwidget.datetime dependency, replaced by the plone.app.z3cform date widgets
         self.assertNotIn(

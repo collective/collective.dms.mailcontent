@@ -20,6 +20,8 @@ Changelog
   [chris-adam]
 - Added an uninstall profile: settings and content type icon records, configlet, catalog indexes and columns.
   [chris-adam]
+- Removed what only served Plone versions below 6.2: the Zope 2 `initialize()`, the upgrade steps (profile version 1000).
+  [chris-adam]
 
 1.17.1 (2026-03-26)
 -------------------
