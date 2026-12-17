@@ -1,9 +1,9 @@
 *** Settings ***
-Documentation  collective.dms.mailcontent keywords, built on the ui_plone6.robot keywords.
+Documentation  collective.dms.mailcontent keywords, built on the ui_plone.robot keywords.
 ...            Fixture (testing.py, ACCEPTANCE): testing profile (next numbers 10, expressions
 ...            python:'test-in/'+number and python:'test-out/'+number), contacts of the collective.contact.core
 ...            test_data profile (mydirectory), user siteadmin (Administrators), user agent (Contributor, Editor).
-Resource  ui_plone6.robot
+Resource  ui_plone.robot
 Library  DateTime
 
 

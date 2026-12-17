@@ -1,5 +1,5 @@
 *** Settings ***
-Documentation  Plone 6 Classic UI keywords.
+Documentation  Plone Classic UI keywords (Plone 6.2).
 ...            Selectors checked on Plone 6.1 (collective.contact.contactlist) and 6.2 (collective.dms.basecontent,
 ...            collective.dms.mailcontent).
 Resource  plone/app/robotframework/selenium.robot
