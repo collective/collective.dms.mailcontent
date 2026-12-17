@@ -1,11 +1,27 @@
 Changelog
 =========
 
-1.17.2 (unreleased)
--------------------
+2.0.0 (unreleased)
+------------------
 
-- Nothing changed yet.
-
+- Migrated to Plone 6.2, based on the work started by @sgeulette on `plone6`.
+  [sgeulette, chris-adam]
+- Added plone.meta configuration (tox, pre-commit, GitHub Actions).
+  [chris-adam]
+- Switched to PEP 420 native namespace packages.
+  [chris-adam]
+- Dropped support for Plone versions below 6.2.
+  [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
+- Rebased the `Title` overrides of the mail types on the Plone 6.2 original: a text, also when the title is None.
+  [chris-adam]
+- Replaced the content type icon names with `plone.icon.contenttype/<type>` records (@@iconresolver).
+  [chris-adam]
+- Added an uninstall profile: settings and content type icon records, configlet, catalog indexes and columns.
+  [chris-adam]
+- Removed what only served Plone versions below 6.2: the Zope 2 `initialize()`, the upgrade steps (profile version 1000).
+  [chris-adam]
 
 1.17.1 (2026-03-26)
 -------------------
@@ -108,7 +124,7 @@ Changelog
 1.8 (2022-03-17)
 ----------------
 
-- Made separate `add_content` method to be overrided.
+- Made separate `add_content` method to be overridden.
   [sgeulette]
 
 1.7 (2022-02-10)
@@ -137,7 +153,7 @@ Changelog
 1.5 (2021-04-20)
 ----------------
 
-- Use interface to ckeck context in validateIndexValueUniqueness
+- Use interface to check context in validateIndexValueUniqueness
   (multiple types can use the same interface).
   [sgeulette]
 - RelatedDocs field (reply_to) use now object_provides criteria
